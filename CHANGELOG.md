@@ -1,5 +1,23 @@
 # Changelog
 
+## [1.41.0] — 2026-12-04
+
+Validation: Beggs-Brill liquid holdup against measured data (no model change).
+
+### Added
+  - **Horizontal liquid holdup** against das Neves et al. (2025), Data in
+    Brief 63, 112117 (read in source): air–water, 80.5 mm horizontal pipe,
+    slug flow, 11 points with the void fraction measured by quick-closing
+    valves (± 0.01–0.02).  Beggs-Brill under-predicts the holdup: error
+    −0.146 to +0.038, mean −0.043, mean absolute 0.057.  Three points left
+    out (duplicated or garbled rows in the source table).  The source's two
+    velocity tables differ; with the other one, or with the other
+    void-fraction methods, the mean is −0.045 to −0.076: the
+    under-prediction holds, the extreme error (−0.146) depends on the choice
+    (review before the tag).  The first comparison of the multiphase
+    model with measurements; the pressure gradient, inclined flow and
+    oil–gas systems are still not compared.
+
 ## [1.40.0] — 2026-12-04
 
 Validation of the hydrate curve against measured mixture and CO2 data (no

@@ -48,7 +48,7 @@ datos externos.  Detalle de cada comprobación: `docs/validation.md`.
 | Composicional (EOS, flash, agua libre) | Hecho sin validar contra fuente | Valores NIST de metano puro citados en un test (lectura no indicada); mezclas sin datos |
 | Térmico e isotérmico, balance de energía | Hecho | Balance global < 0.01 % en todos los tutoriales; NTU exacto; calentador en agua frente a NIST (±0.05 %) |
 | Transferencia de calor: capas, enterrada, película interior | Hecho (capas, enterrada) / sin validar (película) | Conducción radial exacta, método de imágenes, ejemplo EES +0.15 % |
-| Flujo multifásico (Beggs-Brill) | Hecho sin validar contra fuente | Consistencia; el ejemplo de Brill & Mukherjee solo de memoria |
+| Flujo multifásico (Beggs-Brill) | Comparado (holdup horizontal) / sin validar (gradiente de presión, inclinado, petróleo–gas) | Holdup frente a das Neves 2025 (aire–agua, 80.5 mm): subestimado, media −0.043, hasta −0.146 |
 | Pozos (Hagedorn-Brown, Gray, Ramey, IPR, gas lift) | Hecho sin validar contra fuente | Cálculos a mano con fuentes secundarias |
 | Equipos: bombas, compresores, calentadores/enfriadores, chokes, separadores, reguladores, válvulas de retención | Hecho sin validar contra fuente (salvo compresor ideal: analítico) | Compresor: isentropa exacta y entropía de la EOS; resto por límites y balances |
 | Envolvente de fases | Hecho sin validar contra fuente | Metano puro con valores NIST citados (lectura no indicada); mezclas sin datos |
@@ -69,6 +69,22 @@ Parte 2 (11 entradas del ROADMAP: 5.3, 5.2, 7.1–7.4, 2b.1–2b.3, 6.1 y
 8.4) se cerraron en v1.29.0–v1.39.0, una release por entrada.
 
 ## Releases
+
+### v1.41.0 — Validación: holdup de Beggs-Brill frente a datos medidos
+
+**Qué cambió.**  Solo validación, ningún cambio de modelo.
+
+**Comparado con fuente.**  Holdup líquido horizontal frente a das Neves et
+al. 2025 (Data in Brief 63, 112117): aire–agua, tubo de 80.5 mm, flujo
+slug, 11 puntos con fracción de vacío por válvulas de cierre rápido
+(± 0.01–0.02).  Beggs-Brill subestima el holdup: error de −0.146 a +0.038,
+media −0.043, media absoluta 0.057.  Tres puntos excluidos (filas
+duplicadas o mal impresas en la fuente).  Las dos tablas de velocidades de
+la fuente difieren; con la otra, o con los otros métodos de fracción de
+vacío, la media va de −0.045 a −0.076: la subestimación se mantiene.
+
+**No validado.**  Gradiente de presión de Beggs-Brill, flujo inclinado,
+sistemas petróleo–gas, correlaciones de pozo.
 
 ### v1.40.0 — Validación: curvas de hidrato de una mezcla y de CO2
 

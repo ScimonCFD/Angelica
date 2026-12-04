@@ -25,6 +25,16 @@ Inclination correction (original Beggs-Brill)
 holds less liquid).  In the transition region the segregated and
 intermittent holdups are each corrected, then weighted.
 
+Comparison with measurements (v1.41.0)
+--------------------------------------
+Horizontal liquid holdup against das Neves et al. (2025), Data in Brief 63,
+112117 (air–water, D = 80.5 mm, slug flow, 11 points, void fraction by
+quick-closing valves ± 0.01–0.02; read in source): H_L error −0.146 …
++0.038, mean −0.043, mean absolute 0.057 — under-predicted on average, also
+with the source's other velocity table and void-fraction methods (mean
+−0.045 … −0.076; tests/test_beggs_brill_data.py).  Pressure gradient and inclined flow not
+compared with measurements.
+
 Holdup factors attributed to Payne et al. (optional, UNVERIFIED)
 ----------------------------------------------------------------
 ``BeggsBrillCorrelation(payne_correction=True)`` multiplies H_L(θ) by 0.924

@@ -7,7 +7,7 @@ networks with wells. Out of scope for now: transients, optimisation
 This file is the working source of truth. Each item is released on its own
 (minor version), validated against published data, and logged at the bottom.
 
-## 1. Where Angelica stands (v1.40.0, checked against the code)
+## 1. Where Angelica stands (v1.41.0, checked against the code)
 
 | Area | Present today |
 |---|---|
@@ -19,7 +19,7 @@ This file is the working source of truth. Each item is released on its own
 | Equipment | Pipe, K-fitting, choke (Sachdeva), check valve, pump by head curve, gas compressor (ratio, rise or power; isentropic or polytropic efficiency), heater/cooler (fixed duty or outlet temperature, with a duty limit), separator (two-phase, three-phase, free-water knockout), pressure regulator (reducing and back-pressure) |
 | Boundaries | Pressure, mass flow, temperature, per-inlet black-oil fluid or composition |
 | GUI | Canvas editor, all five physics modes, wells and separators, profiles, phase envelope with hydrate curve, SI, US and oil-field units (psia, °F, ft, in, lb/s), Excel export; standard-volume rates (Sm³/d, STB/d, MMscf/d) in the exports |
-| Quality | 1076 tests, 51 tutorials under golden-output regression (scripts and GUI files), energy balance < 0.01 %; a non-converged solve names its stuck node and alternating flow patterns or laminar/turbulent regimes; correlations used outside their data range are reported as warnings |
+| Quality | 1078 tests, 51 tutorials under golden-output regression (scripts and GUI files), energy balance < 0.01 %; a non-converged solve names its stuck node and alternating flow patterns or laminar/turbulent regimes; correlations used outside their data range are reported as warnings |
 
 **Validation debt (2026-11-25).**  Most models since v1.19 are validated
 by internal consistency only: of the last ten log summaries, eight say
@@ -33,7 +33,8 @@ methane solubility in water.  Without a source:
 Beggs-Brill's coefficients and Ramey's closed form were read in secondary
 sources, and the code was verified against them by hand calculation and
 the analytic solution.  Neither is compared with a worked example or with
-measurements.  The worked examples that
+measurements (as of 2026-11-25; since v1.41.0 the Beggs-Brill horizontal
+holdup is compared with one measured air–water dataset).  The worked examples that
 would close this (Brill & Mukherjee, Economides et al., GPSA) are not in
 the repository's reference folder (`refs/` does not exist).  Recalling
 them from memory does not count.  When the books are available, a
@@ -1146,3 +1147,14 @@ After the loop goal (v1.39.0), work on the validation debt with open data.
 - CO2, 8 points, Semenov et al. 2022 (Data in Brief 42, 108289, read in
   source): +0.05 to +0.32 K.
 - No model change.
+
+### 2026-12-04 — Validation: Beggs-Brill holdup (v1.41.0)
+
+- Horizontal holdup vs das Neves et al. 2025 (Data in Brief 63, 112117,
+  read in source; air–water, 80.5 mm, slug, 11 points): error −0.146 to
+  +0.038, mean −0.043 (under-predicted; −0.045 to −0.076 with the source's
+  other velocity table or void-fraction methods).  No model change.
+- Still not compared with measurements: Beggs-Brill pressure gradient,
+  inclined pipes, oil–gas systems; well correlations.  Tried for a worked
+  example: Scribd copies of textbooks (not used: unclear licence), a
+  core.ac.uk PDF (403).

@@ -60,8 +60,8 @@ examples that would close this (Brill & Mukherjee, Economides et al., GPSA)
 are not in the repository's reference folder (`refs/` does not exist).
 Recalling them from memory does not count."
 
-Row count by primary label in the tables below (195 rows): consistency 100,
-analytical 33, not labelled 19, read in source 17 (one of them published
+Row count by primary label in the tables below (196 rows): consistency 100,
+analytical 33, not labelled 19, read in source 18 (one of them published
 output of another solver, EPANET; several are comparisons with
 same-laboratory data or parameters read in source), secondary source 12,
 regression 6 (incl. Hanoi), not validated / not done 6, from memory 2.
@@ -160,6 +160,7 @@ regression 6 (incl. Hanoi), not validated / not done 6, from memory 2.
 |---|---|---|---|---|
 | Inclination correction, 6-in. tubing data set (v_sL 3.97 ft/s, v_sg 3.86 ft/s, ρ_L 47.61, ρ_g 5.88 lbm/ft³, μ_L 0.97 cP, μ_g 0.016 cP, σ 8.41 dyn/cm) | Hand calculation from published equations; coefficients "cross-checked against the whitson wiki tables — READ IN A SECONDARY SOURCE" (pyResToolbox also confirmed, ROADMAP v1.21.0) | secondary source / consistency ("a consistency check of the implementation, not a validation against measurements") | λ_L = 0.507, N_LV = 11.87, intermittent, C clamped to 0, H_L(90°) = 0.574, 0.215 psi/ft; H_L(−45°) = 0.304 (all to 3 decimals) | `tests/test_beggs_brill.py::TestInclinationCorrection::*` |
 | H_L(90°) = 0.574 vs Brill & Mukherjee (1999) Example 4.2 | "recalled FROM MEMORY ... not counted as validation" | from memory | Agrees | `tests/test_beggs_brill.py::TestInclinationCorrection` (class docstring) |
+| Horizontal liquid holdup, air–water, D 80.5 mm, slug flow, 11 points (j_L 0.58–2.15, j_G 0.38–1.66 m/s) | das Neves, Vieira, Cenzi, Fabro, Foresti, Castro (2025), Data in Brief 63, 112117, Tables 1, 3, 4 (void fraction by quick-closing valves and drainage, ± 0.01–0.02) — READ IN SOURCE (Europe PMC, PMC12552571); points 13, 21, 22 left out (duplicated or garbled table rows); Table 4 velocities used (Table 1 differs for most points) | read in source | H_L error −0.146 … +0.038; mean −0.043, mean absolute 0.057 (under-predicted, beyond the data's uncertainty). With Table 1 velocities: mean −0.045, min −0.122; with image / sensor void fractions: mean −0.076 / −0.053. Beggs-Brill classes points 14, 17–19 as distributed (point 14 0.8 % past L4). Bounds: regression guard set after the results | `tests/test_beggs_brill_data.py::test_horizontal_holdup_against_measurements` |
 | Horizontal gradient, hand case (v_m 3 m/s, C_L 0.333, D 0.1016 m) | Hand calculation: intermittent, N_Fr ≈ 9.03, H_L(0) ≈ 0.459, y ≈ 1.58 | analytical (hand calculation) | Regime/holdup/friction ordering checks | `tests/test_beggs_brill.py::TestBeggsBrillGradient::*` |
 | Low-GOR limit: BB ≈ Colebrook | Single-phase limit | consistency | Flows agree within 10 % | `tests/test_beggs_brill.py::TestBeggsBrillIntegration::test_single_phase_bb_close_to_colebrook` |
 | Payne et al. (1979) holdup factors 0.924 / 0.685 | "Neither factor could be read in a source"; pyResToolbox notes 0.924 "does not appear in the paper" | not validated ("UNVERIFIED") | Option applies factors exactly (12 places) | `src/angelica/closures/beggs_brill.py`; `tests/test_beggs_brill.py::TestInclinationCorrection::test_payne_factors` |
@@ -456,7 +457,7 @@ Everything the repository states as not validated, unverified, or deviating, wit
 - Ng & Robinson (1985), the roadmap criterion for inhibitors, "not accessible".
 
 ### Multiphase flow and wells
-- Beggs-Brill: not compared with a worked example or measurements; H_L = 0.574 agreement with Brill & Mukherjee Example 4.2 is "FROM MEMORY — not counted as validation". Acceleration term omitted ("<1% for most pipelines"); no-slip friction uses Churchill, not the smooth-pipe Beggs-Brill form.
+- Beggs-Brill: horizontal holdup compared with one measured air–water dataset (v1.41.0: under-predicted, mean −0.043, up to −0.146); pressure gradient, inclined flow and oil–gas systems not compared with measurements; H_L = 0.574 agreement with Brill & Mukherjee Example 4.2 is "FROM MEMORY — not counted as validation". Acceleration term omitted ("<1% for most pipelines"); no-slip friction uses Churchill, not the smooth-pipe Beggs-Brill form.
 - Payne et al. factors (0.924 uphill, 0.685 downhill): "UNVERIFIED", not read in a source.
 - Beggs-Brill flow-pattern gaps: black-oil tutorial 14 oil line has no solution between 6.87 and 7.55 kg/s, two flows for inlet pressures 0.730–0.799 MPa; flow jumps 6.06 → 7.57 kg/s between 0.72 and 0.73 MPa (ROADMAP v1.26.1). No smoothing planned.
 - Hagedorn-Brown and Gray: "NOT VALIDATED against measured well data"; no textbook example accessible; pyResToolbox cross-check "denied by the permission system".
