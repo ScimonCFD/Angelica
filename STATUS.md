@@ -52,7 +52,7 @@ datos externos.  Detalle de cada comprobación: `docs/validation.md`.
 | Pozos (Hagedorn-Brown, Gray, Ramey, IPR, gas lift) | Hecho sin validar contra fuente | Cálculos a mano con fuentes secundarias |
 | Equipos: bombas, compresores, calentadores/enfriadores, chokes, separadores, reguladores, válvulas de retención | Hecho sin validar contra fuente (salvo compresor ideal: analítico) | Compresor: isentropa exacta y entropía de la EOS; resto por límites y balances |
 | Envolvente de fases | Hecho sin validar contra fuente | Metano puro con valores NIST citados (lectura no indicada); mezclas sin datos |
-| Hidratos: curva, margen por tubo (black-oil y composicional) | Hecho (metano, composicional) / sin validar (mezclas; black-oil por el gráfico de Katz, fuente secundaria) | Metano frente a Semenov 2024 (0.6–0.9 K frío); puntos cuádruples (fuente secundaria) |
+| Hidratos: curva, margen por tubo (black-oil y composicional) | Hecho (metano, CO2) / comparado, fuera de 1 K a alta presión (metano+propano) / sin validar (gas natural multicomponente; black-oil por el gráfico de Katz, fuente secundaria) | Metano −0.6 a −0.9 K; metano+4.34 % propano +0.3 a −1.6 K (criterio de 1 K no cumplido sobre ~5 MPa); CO2 +0.05 a +0.32 K |
 | Contenido de agua, hidrato como fase | Hecho sin validar contra fuente | P_sat del agua frente a NIST; balances a 10⁻¹² |
 | Inhibidores (metanol, MEG) | Hecho (metanol, 3–13 MPa, datos del mismo laboratorio) / sin validar (MEG; metanol sobre 13 MPa) | Semenov 2023/2024: ≤ 0.07–1.39 K en la depresión; lado inseguro sobre ~7 MPa (temperatura absoluta hasta 1.89 K fría) |
 | Unidades de campo | Hecho | Factores frente a NIST SP 811 |
@@ -69,6 +69,24 @@ Parte 2 (11 entradas del ROADMAP: 5.3, 5.2, 7.1–7.4, 2b.1–2b.3, 6.1 y
 8.4) se cerraron en v1.29.0–v1.39.0, una release por entrada.
 
 ## Releases
+
+### v1.40.0 — Validación: curvas de hidrato de una mezcla y de CO2
+
+**Qué cambió.**  Solo validación, ningún cambio de modelo.  Tras cerrar el
+objetivo del loop sigo con la deuda de validación usando datos abiertos.
+
+**Validado contra fuente.**  Metano + 4.34 % propano (sII), 11 puntos en
+agua pura, 276–294 K y 1.0–9.6 MPa (Semenov et al. 2023, Data in Brief 49,
+109303): el modelo (PR) va de hasta +0.29 K cerca de 1 MPa a −1.57 K a
+9.57 MPa.  CO2,
+8 puntos, 274–283 K (Semenov et al. 2022, Data in Brief 42, 108289): +0.05
+a +0.32 K.
+
+**No cumplido / registrado.**  El criterio del ROADMAP (dos mezclas de gas
+natural dentro de 1 K) sigue sin cumplirse: hay una sola mezcla binaria, y
+su error pasa de 1 K sobre ~5 MPa: el modelo vdW-P sale
+frío a alta presión (también en metano puro), del lado inseguro.  No se
+ajustó ningún parámetro.  Gas natural multicomponente sigue sin validar.
 
 ### v1.39.0 — Ítem 8.4: manual de validación
 

@@ -33,8 +33,11 @@ as quoted by Algaba et al. (2024), arXiv:2408.01819, Table III.
 Katz chart — CROSS-CHECK, not validation: Towler-Mokhatab temperatures as
 tabulated by Janna (2015), Tables 4.1b–4.5b (read in the dissertation).
 
-NOT VALIDATED (no measured data accessible): pure methane between 285 K and
-295 K and natural-gas mixtures.
+Methane 274–289 K, a methane + 4.34 % propane binary and CO2 274–283 K —
+READ IN SOURCE (Semenov et al. 2022–2024, Data in Brief; one laboratory):
+see the tests at the end of this file.
+
+NOT VALIDATED: methane above 289 K; multicomponent natural gases.
 """
 from __future__ import annotations
 
@@ -217,3 +220,49 @@ def test_methane_against_semenov_2024():
     errors = [hydrate_formation_temperature(["methane"], [1.0], p * 1e6).temperature_c + 273.15 - t
               for t, p in SEMENOV_2024_WATER]
     assert all(-1.0 < e < -0.55 for e in errors), errors
+
+
+# Methane + propane (4.34 mol% C3H8), pure water — READ IN SOURCE: Semenov,
+# Gong, Mendgaziev, Stoporev, Vinokurov, Li (2023), Data in Brief 49, 109303,
+# Table 1, sample 1 (Europe PMC full text, PMC10285515; composition ± 0.06
+# mol%, gravimetric Type B uncertainty, value confirmed by gas chromatography).
+# (T K, P MPa)
+SEMENOV_2023_C1C3_WATER = [(276.34, 1.00), (276.37, 1.01), (279.41, 1.43), (282.71, 2.10), (285.57, 2.95),
+                           (287.87, 3.93), (289.52, 4.90), (290.72, 5.82), (292.04, 7.04), (292.89, 7.98),
+                           (293.91, 9.57)]
+
+
+def test_methane_propane_mixture_against_measurements():
+    """sII natural-gas-like binary, 276–294 K, 1.0–9.6 MPa.  Obtained (PR):
+    +0.24/+0.29 K at 1.0 MPa to −1.57 K at 9.57 MPa — the model runs cold at
+    high pressure as for pure methane; the error exceeds 1 K above about
+    5 MPa (−1.08 K at 5.82 MPa).  Recorded, not tuned.
+    The bounds bracket the obtained values (a regression guard, not an
+    accuracy claim); the structure is sII as measured."""
+    errors = []
+    for t, p in SEMENOV_2023_C1C3_WATER:
+        pt = hydrate_formation_temperature(["methane", "propane"], [0.9566, 0.0434], p * 1e6)
+        assert pt.structure == "sII"
+        errors.append(pt.temperature_c + 273.15 - t)
+    assert max(errors) < 0.4 and min(errors) > -1.7, errors
+    assert errors[-1] < -1.0       # the recorded deviation beyond 1 K: update if the model changes
+
+
+# CO2, pure water — READ IN SOURCE: Semenov et al. (2022), Data in Brief 42,
+# 108289, Table 2, system 1 (Europe PMC full text, PMC9142623).  Left out: the
+# table's first row (271.60 K, a literature quadruple point, not a measurement)
+# and the two measured points at 272.35/272.37 K (below 273.15 K the model has
+# no ice branch; below Sloan's Q1 the liquid water is metastable).  The last
+# point (283.16 K, 4.52 MPa) carries the source's note "traces of liquid CO2
+# could be present": it is at the upper quadruple point.  (T K, P MPa)
+SEMENOV_2022_CO2_WATER = [(273.74, 1.33), (275.08, 1.55), (276.58, 1.85), (278.17, 2.25), (279.70, 2.73),
+                          (280.79, 3.17), (281.99, 3.76), (283.16, 4.52)]
+
+
+def test_co2_against_measurements():
+    """CO2 hydrate, 274–283 K, 1.3–4.5 MPa.  Obtained (PR): +0.05 to +0.32 K
+    (the model slightly warm, the safe side).  Guard 0.5 K: set after the
+    results, not an accuracy claim."""
+    errors = [hydrate_formation_temperature(["carbon dioxide"], [1.0], p * 1e6).temperature_c + 273.15 - t
+              for t, p in SEMENOV_2022_CO2_WATER]
+    assert all(0.0 < e < 0.5 for e in errors), errors

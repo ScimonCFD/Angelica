@@ -47,7 +47,15 @@ Validation status
 - Pure methane, 274–289 K, 2.9–14.2 MPa, against Semenov et al. (2024),
   Data in Brief 53, 110138, Table 1 (read in source): the model is 0.60 to
   0.91 K too cold (test_hydrate.py).
-- Natural-gas mixtures and methane above 289 K are NOT validated.
+- Methane + 4.34 % propane (sII), 276–294 K, 1.0–9.6 MPa, against Semenov
+  et al. (2023), Data in Brief 49, 109303, Table 1 (read in source): up to
+  +0.29 K near 1 MPa, −1.57 K at 9.57 MPa — cold at high pressure, as for
+  methane; beyond 1 K above about 5 MPa.  (All the hydrate data read so far
+  come from one laboratory, Gubkin University.)
+- CO2, 274–283 K, 1.3–4.5 MPa, against Semenov et al. (2022), Data in
+  Brief 42, 108289, Table 2 (read in source): +0.05 to +0.32 K.
+- Multicomponent natural gases (C2, C4, N2, CO2 together) and methane above
+  289 K are NOT validated.
 
 Known deviations
 ----------------

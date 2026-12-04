@@ -7,7 +7,7 @@ networks with wells. Out of scope for now: transients, optimisation
 This file is the working source of truth. Each item is released on its own
 (minor version), validated against published data, and logged at the bottom.
 
-## 1. Where Angelica stands (v1.39.0, checked against the code)
+## 1. Where Angelica stands (v1.40.0, checked against the code)
 
 | Area | Present today |
 |---|---|
@@ -19,7 +19,7 @@ This file is the working source of truth. Each item is released on its own
 | Equipment | Pipe, K-fitting, choke (Sachdeva), check valve, pump by head curve, gas compressor (ratio, rise or power; isentropic or polytropic efficiency), heater/cooler (fixed duty or outlet temperature, with a duty limit), separator (two-phase, three-phase, free-water knockout), pressure regulator (reducing and back-pressure) |
 | Boundaries | Pressure, mass flow, temperature, per-inlet black-oil fluid or composition |
 | GUI | Canvas editor, all five physics modes, wells and separators, profiles, phase envelope with hydrate curve, SI, US and oil-field units (psia, °F, ft, in, lb/s), Excel export; standard-volume rates (Sm³/d, STB/d, MMscf/d) in the exports |
-| Quality | 1074 tests, 51 tutorials under golden-output regression (scripts and GUI files), energy balance < 0.01 %; a non-converged solve names its stuck node and alternating flow patterns or laminar/turbulent regimes; correlations used outside their data range are reported as warnings |
+| Quality | 1076 tests, 51 tutorials under golden-output regression (scripts and GUI files), energy balance < 0.01 %; a non-converged solve names its stuck node and alternating flow patterns or laminar/turbulent regimes; correlations used outside their data range are reported as warnings |
 
 **Validation debt (2026-11-25).**  Most models since v1.19 are validated
 by internal consistency only: of the last ten log summaries, eight say
@@ -429,7 +429,9 @@ Maintainer review of v1.13.3–v1.19.0. Done:
   percentages are not comparable; first-law tests also bound the absolute
   residual by ṁ·cp·0.01 K.
 - **Still open — data needed from the maintainer:** measured Lw-H-V points
-  for pure methane 273–295 K, CO2 above 278 K, and two natural-gas mixtures.
+  for pure methane above 289 K and multicomponent natural gases (covered
+  since: methane 274–289 K, CO2 274–283 K and a methane–propane binary,
+  v1.35–v1.40, Semenov et al., one laboratory).
   Tried: Nature Sci. Rep. 2020 and ScienceDirect Results in Engineering 2022
   (login/403), MDPI Energies 2025 and Crystals 2021 (403), Deaton & Frost
   1946 (PRCI members only). A full copy of Sloan & Koh found on a course web
@@ -1131,3 +1133,16 @@ Summary of the whole manual: 100 checks by consistency, 33 analytical,
 6 not validated, 19 citing a value without saying whether it was read,
 2 from memory.  The worked examples that would validate the multiphase,
 well and equipment models are still not in the repository (`refs/`).
+
+### 2026-12-04 — Validation: mixture and CO2 hydrate curves (v1.40.0)
+
+After the loop goal (v1.39.0), work on the validation debt with open data.
+- Methane + 4.34 % propane (sII), 11 points, Semenov et al. 2023 (Data in
+  Brief 49, 109303, read in source): up to +0.29 K, −1.57 K at 9.6 MPa;
+  beyond 1 K above ~5 MPa — the vdW-P model runs cold at high pressure
+  (methane −0.6 to −0.9 K, this mixture to −1.6 K).  Criterion 2.1 ("two
+  natural-gas mixtures within 1 K") stays unmet: one binary, beyond 1 K at
+  high pressure.  Recorded, not tuned.
+- CO2, 8 points, Semenov et al. 2022 (Data in Brief 42, 108289, read in
+  source): +0.05 to +0.32 K.
+- No model change.

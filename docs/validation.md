@@ -60,8 +60,8 @@ examples that would close this (Brill & Mukherjee, Economides et al., GPSA)
 are not in the repository's reference folder (`refs/` does not exist).
 Recalling them from memory does not count."
 
-Row count by primary label in the tables below (193 rows): consistency 100,
-analytical 33, not labelled 19, read in source 15 (one of them published
+Row count by primary label in the tables below (195 rows): consistency 100,
+analytical 33, not labelled 19, read in source 17 (one of them published
 output of another solver, EPANET; several are comparisons with
 same-laboratory data or parameters read in source), secondary source 12,
 regression 6 (incl. Hanoi), not validated / not done 6, from memory 2.
@@ -217,6 +217,8 @@ regression 6 (incl. Hanoi), not validated / not done 6, from memory 2.
 | Upper quadruple points Q2: C₂H₆ 287.8 K at 3.390 MPa; C₃H₈ 278.8 K at 0.556 MPa | Same secondary source | secondary source | Ethane 286.98 K (−0.82 K), propane 278.52 K (−0.28 K). Tolerance 1 K ("≈ 11 % in pressure on this part of the curve; the roadmap's criterion") | `tests/test_hydrate.py::test_upper_quadruple_points` |
 | Methane solubility in water (Henry term), 283 K and 298 K, 1.2–10.4 MPa, 13 points | Böttger, Kamps & Maurer (2016), Fluid Phase Equilib. 407, 209, NIST ThermoML archive | read in source | Errors −4.1 … +3.5 % (largest absolute +0.0040 mol/kg at 10.36 MPa); all inside the expanded (95 %) uncertainty of each point (the tolerance) | `tests/test_hydrate.py::test_methane_solubility_against_measurements` |
 | Pure methane hydrate, 274–289 K, 2.9–14.2 MPa (12 points) | Semenov et al. (2024), Data in Brief 53, 110138, Table 1, system 1 — READ IN SOURCE (Europe PMC, PMC10877679) | read in source | Model colder by 0.60 K at 2.9 MPa growing to 0.91 K at 14.2 MPa. Guard 1.0 K "set after the results, not an accuracy claim" (test asserts −1.0 < e < −0.55) | `tests/test_hydrate.py::test_methane_against_semenov_2024` |
+| Methane + 4.34 mol% propane (sII), pure water, 276–294 K, 1.0–9.6 MPa (11 points) | Semenov, Gong, Mendgaziev, Stoporev, Vinokurov, Li (2023), Data in Brief 49, 109303, Table 1, sample 1 — READ IN SOURCE (Europe PMC, PMC10285515) | read in source | Model (PR) up to +0.29 K near 1 MPa, −1.57 K at 9.57 MPa; beyond 1 K above ~5 MPa (unsafe side). Bounds −1.7…+0.4 K bracket the obtained values (regression guard) | `tests/test_hydrate.py::test_methane_propane_mixture_against_measurements` |
+| CO₂ hydrate, pure water, 274–283 K, 1.3–4.5 MPa (8 points; left out: a literature Q1 row and 2 measured points below 273.15 K — no ice branch; the last point is at Q2, "traces of liquid CO₂" per the source) | Semenov et al. (2022), Data in Brief 42, 108289, Table 2, system 1 — READ IN SOURCE (Europe PMC, PMC9142623) | read in source | Model (PR) +0.05 to +0.32 K (warm, safe side). Guard 0.5 K set after the results | `tests/test_hydrate.py::test_co2_against_measurements` |
 | Hydrate T at 10–100 MPa: methane 40 MPa 297 K; CO₂ 10 MPa 283.6 K, 40 MPa 286.2 K | "Sloan & Koh values as quoted by Algaba et al. (2024), arXiv:2408.01819, Table III" | secondary source | Methane 40 MPa −1.56 K; CO₂ 10 MPa +0.36 K, 40 MPa −1.35 K. Tolerance 2 K "a regression guard chosen after seeing the results ... NOT a validation" | `tests/test_hydrate.py::test_high_pressure_hydrate_temperature_guard` |
 | CO₂ hydrate at 100 MPa | Same source, 289.7 K | secondary source | Model 280.8 K (xfail strict, "Known limitation") | `tests/test_hydrate.py::test_co2_hydrate_at_100_mpa_known_limitation` |
 | Katz chart vs Towler-Mokhatab at 500 psia, γ 0.6–1.0 | Janna (2015), Tables 4.1b–4.5b (read in the dissertation) — "CROSS-CHECK, not validation" | secondary source | Differences −1.45, −0.13, −0.77, −1.11, −1.81 °F; tolerance 2 °F "regression guard chosen after the results"; at 2000 psia 2.4 °F (γ 0.6) to 8.5 °F (γ 1.0) | `tests/test_hydrate.py::test_katz_chart_against_towler_mokhatab` |
@@ -435,7 +437,7 @@ regression 6 (incl. Hanoi), not validated / not done 6, from memory 2.
 Everything the repository states as not validated, unverified, or deviating, with its numbers.
 
 ### Hydrates and flow assurance
-- Natural-gas mixtures (hydrate curve): "NOT validated" (`src/angelica/properties/hydrate.py`, `tests/test_hydrate.py`); roadmap criterion "two natural-gas mixtures within 1 K" open (`ROADMAP.md` 2.1).
+- Natural-gas mixtures (hydrate curve): one binary compared with measurements (methane + 4.34 % propane, v1.40.0: up to +0.29 K, −1.57 K at 9.6 MPa, beyond 1 K above ~5 MPa); multicomponent natural gases not validated; the roadmap criterion ("two natural-gas mixtures within 1 K") is not met — one binary cannot meet it at any pressure, and that binary exceeds 1 K above ~5 MPa (`ROADMAP.md` 2.1).  All the hydrate data read so far come from one laboratory (Semenov et al., Gubkin University).
 - Pure methane: "NOT VALIDATED (no measured data accessible): pure methane between 285 K and 295 K" (`tests/test_hydrate.py`); module: "methane above 289 K are NOT validated".
 - Methane hydrate warm-end deviation: model 0.60 to 0.91 K too cold, 274–289 K, 2.9–14.2 MPa (Semenov 2024).
 - Methane Q1 +7.3 % in pressure; quadruple points overall "within 7.3 % in pressure at Q1 and 0.8 K at Q2".

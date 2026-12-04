@@ -1,5 +1,28 @@
 # Changelog
 
+## [1.40.0] — 2026-12-04
+
+Validation of the hydrate curve against measured mixture and CO2 data (no
+model change).
+
+### Added
+  - **Methane + 4.34 % propane (sII)**, pure water, 11 points 276–294 K,
+    1.0–9.6 MPa (Semenov et al. 2023, Data in Brief 49, 109303, read in
+    source): Angelica (PR) is up to +0.29 K near 1 MPa and −1.57 K at
+    9.57 MPa; the error exceeds 1 K above about 5 MPa: the vdW-P model runs
+    cold at high pressure, as for pure methane (−0.6 to −0.9 K).  Recorded,
+    not tuned (the unsafe side: the model puts the hydrate curve below the
+    real one).  The roadmap criterion (two natural-gas mixtures within 1 K)
+    stays unmet: one binary, beyond 1 K at high pressure.
+  - **CO2**, pure water, 8 points 274–283 K, 1.3–4.5 MPa (Semenov et al.
+    2022, Data in Brief 42, 108289, read in source): +0.05 to +0.32 K.  Two
+    measured points below 273.15 K are left out (no ice branch).
+  - All the hydrate data read so far come from one laboratory (Gubkin
+    University); the review before the tag corrected the dataset's first
+    author and these wordings.
+  - Validation manual and website updated (17 checks against data read in
+    a source).
+
 ## [1.39.0] — 2026-11-28
 
 Roadmap item 8.4: validation manual.
